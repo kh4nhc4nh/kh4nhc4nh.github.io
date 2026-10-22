@@ -54,6 +54,7 @@ Quá trình tấn công diễn ra qua 5 giai đoạn liên tục được ghi l�
 ```
 
 ### 2.1. Giai đoạn 1: Lây nhiễm ban đầu (Initial Access & Stager Delivery)
+
 * Nạn nhân thực thi một đoạn mã PowerShell để tải stager: `http://10.0.2.37:1337/install.ps1` (Frame 4, 6).
 * Nội dung của `install.ps1`:
   ```powershell
@@ -67,6 +68,7 @@ Quá trình tấn công diễn ra qua 5 giai đoạn liên tục được ghi l�
 * Mã độc tải tệp nhị phân giả mạo `notepad.exe` (thực chất là Havoc Demon Agent 64-bit) về thư mục `C:\Users\paco\Downloads\` và kích hoạt tiến trình.
 
 ### 2.2. Giai đoạn 2: Thiết lập kênh C2 (C2 Check-in / Registration)
+
 * Sau khi khởi chạy, `notepad.exe` kết nối đến máy chủ C2 `10.0.2.37:80` bằng phương thức HTTP `POST /`.
 * Tại **Frame 182**, Agent gửi gói tin đăng ký **`DEMON_INIT`** chứa toàn bộ thông số phiên và khóa mật mã.
 
@@ -81,11 +83,13 @@ Havoc C2 là framework mã nguồn mở. Mặc định, Demon agent sử dụng 
 Để giải mã được dữ liệu, ta cần hiểu cấu trúc gói tin đăng ký (`DEMON_INIT`) tại **Frame 182**:
 
 #### A. Dấu hiệu nhận biết (Signature / Magic Bytes)
+
 Khi mở Frame 182 trong Wireshark (khung Packet Bytes):
 * Ta bắt gặp chuỗi byte đặc trưng: `de ad be ef` (`0xDEADBEEF`).
 * Đây là hằng số **Magic Value** mặc định của Havoc Demon dùng để phân biệt gói tin hợp lệ.
 
 #### B. Đặc tả cấu trúc Header gói tin `DEMON_INIT` (Offset chi tiết)
+
 Trong mã nguồn Havoc (`Demon.h` / `Command.c`), gói đăng ký đầu tiên có cấu trúc nhị phân như sau:
 
 | Offset (Byte) | Độ dài (Bytes) | Tên trường | Giá trị thực tế trong Frame 182 | Ý nghĩa / Mô tả |
@@ -100,6 +104,7 @@ Trong mã nguồn Havoc (`Demon.h` / `Command.c`), gói đăng ký đầu tiên 
 | `0x44 trở đi` | Biến thiên | **Host Metadata** | `34 0c d2 bc ...` | Dữ liệu về máy nạn nhân (Hostname, Username, IP, Process ID,...). |
 
 #### C. Giá trị khóa trích xuất được:
+
 * **AES-256 Key (Hex Stream):**
   ```text
   946cf2f65ac2d2b868328a18dedcc296cc40fa28fab41a0c34dcc010984410ca
@@ -114,6 +119,7 @@ Trong mã nguồn Havoc (`Demon.h` / `Command.c`), gói đăng ký đầu tiên 
 ### 3.2. Phần nào là dữ liệu bị mã hóa (Ciphertext)? Ở đâu trong các gói tin?
 
 #### A. Chiều từ Client (Agent) gửi lên Server (Ví dụ: Frame 239, 274, 314, 550, 610)
+
 Các gói tin phản hồi kết quả của Agent lên Server đều là HTTP POST request. Trong phần HTTP body:
 * **20 byte đầu tiên:** Là Header không mã hóa của gói tin (gồm 4 bytes Size + 4 bytes Magic `DEADBEEF` + 4 bytes Agent ID + 4 bytes Command ID + 4 bytes Request ID).
 * **Từ byte thứ 20 trở đi (Offset `0x14` tính từ đầu payload HTTP):** **Toàn bộ là Ciphertext (Dữ liệu bị mã hóa).**
@@ -123,6 +129,7 @@ Các gói tin phản hồi kết quả của Agent lên Server đều là HTTP P
 > Nếu đưa cả 20 byte header ban đầu vào thuật toán **AES-CTR**, bộ đếm (Counter) sẽ bị lệch đúng 20 bytes. Điều này làm cho luồng khóa (Keystream) bị trượt, dẫn đến toàn bộ nội dung phía sau biến thành ký tự rác. Do đó, **bắt buộc phải cắt bỏ 20 bytes header đầu tiên (tương đương 40 ký tự Hex đầu tiên)** trước khi đưa vào AES Decrypt.
 
 #### B. Chiều từ Server gửi xuống Client (Ví dụ: Frame 266, 301, 333, 378, 470, 542, 602)
+
 Trong HTTP 200 OK Response từ Server:
 * **12 byte đầu tiên:** Là Header quản lý tác vụ (Job Header) của Server.
 * **Từ byte thứ 12 trở đi:** Là Ciphertext chứa câu lệnh cần Agent thực thi.
@@ -134,6 +141,7 @@ Trong HTTP 200 OK Response từ Server:
 Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ thuật trích xuất từ PCAP:
 
 ### Câu 1: What is the SID of the user that the attacker is executing everything under?
+
 * **Đáp án:** `S-1-5-21-679395392-3966376528-1349639417-1103`
 * **Vị trí bằng chứng:** **Frame 239** (Độ dài: 5,835 bytes).
 * **Phân tích:** 
@@ -147,6 +155,7 @@ Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ 
 ---
 
 ### Câu 2: What is the Link-local IPv6 Address of the server? Enter the answer exactly as you see it.
+
 * **Đáp án:** `fe80::e134:1b0c:c8d5:3020%6`
 * **Vị trí bằng chứng:** **Frame 274** (Độ dài: 434 bytes).
 * **Phân tích:** 
@@ -164,6 +173,7 @@ Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ 
 ---
 
 ### Câu 3: The attacker printed a flag for us to see. What is that flag?
+
 * **Đáp án:** `THM{HavOc_C2_DeCRypTing_is_Fun_Fun_FUN}`
 * **Vị trí bằng chứng:** **Frame 341** (Độ dài: 147 bytes).
 * **Phân tích:** 
@@ -175,6 +185,7 @@ Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ 
 ---
 
 ### Câu 4: The attacker added a new account as a persistence mechanism. What is the username and password of that account? Format is username:password
+
 * **Đáp án:** `administrato:WfD3hz3AXZ4n`
 * **Vị trí bằng chứng:** **Frame 378 & 470** (Lệnh từ Server), **Frame 386 & 478** (Kết quả từ Agent).
 * **Phân tích:** 
@@ -191,6 +202,7 @@ Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ 
 ---
 
 ### Câu 5: The attacker found an important file on the server. What is the full path of that file?
+
 * **Đáp án:** `C:\Users\paco\Desktop\Files\clients.csv`
 * **Vị trí bằng chứng:** **Frame 572 & Frame 580**.
 * **Phân tích:** 
@@ -205,6 +217,7 @@ Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ 
 ---
 
 ### Câu 6: What is the flag found inside the file from question 5?
+
 * **Đáp án:** `THM{I_Can_SEE_ThE_fiL3_YoU_ToOk}`
 * **Vị trí bằng chứng:** **Frame 602 & Frame 610**.
 * **Phân tích:** 
@@ -228,6 +241,7 @@ Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ 
 ## 5. Bảng Chỉ Số Xâm Phạm Toàn Diện (Indicators of Compromise - IOCs)
 
 ### 5.1. Network IOCs
+
 | Chỉ số (Indicator) | Loại | Mục đích / Ngữ cảnh |
 | :--- | :--- | :--- |
 | `10.0.2.37:1337` | IP:Port | Máy chủ lưu trữ mã độc ban đầu (Staging Server / HTTP). |
@@ -238,6 +252,7 @@ Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ 
 | `Mozilla/5.0 (Windows NT 6.1; WOW64) ... Chrome/96.0.4664.110` | User-Agent | User-Agent giả mạo được cấu hình trong Havoc Demon. |
 
 ### 5.2. Host & File IOCs
+
 | Tên tệp / Đối tượng | Đường dẫn lưu trữ | Kích thước | SHA-256 | MD5 |
 | :--- | :--- | :---: | :--- | :--- |
 | `install.ps1` | Vùng nhớ tạm / CLI | 291 B | `8487a7e5997615283e06b98364e0368394f09bfd6b72b87d1cd66a7f0b8b1462` | `bfe43adde46fd5ffe4b6292a1208c1eb` |
@@ -246,6 +261,7 @@ Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ 
 | `traffic.pcapng` | Mẫu bắt gói mạng gốc | 305,324 B | `12fe9fa4cecc212eb6e9e1fe97d226f24e3489d5ad32b23cf11162b45bb0f4e6` | `b4fcc1235a47d1c4468fbd063b9ffc40` |
 
 ### 5.3. Identity & Persistence IOCs
+
 | Đối tượng | Giá trị trích xuất | Ý nghĩa |
 | :--- | :--- | :--- |
 | **Tài khoản Backdoor** | `administrato` | Tài khoản giả mạo do kẻ tấn công tạo ra để duy trì quyền. |
@@ -255,6 +271,7 @@ Dưới đây là đáp án hoàn chỉnh cùng bằng chứng phân tích kỹ 
 | **SID nạn nhân** | `S-1-5-21-679395392-3966376528-1349639417-1103` | SID của tài khoản `paco`. |
 
 ### 5.4. MITRE ATT&CK Matrix Mapping
+
 * **Reconnaissance:** T1595 (Active Scanning)
 * **Execution:** T1059.001 (PowerShell), T1059.003 (Windows Command Shell)
 * **Persistence:** T1136.001 (Create Account: Local Account)
