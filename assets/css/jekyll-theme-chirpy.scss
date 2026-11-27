@@ -1,0 +1,753 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ==========================================================================
+   CYBER SOC OPERATIONS CENTER THEME (JosKhanh Blog)
+   Designed for Threat Hunting, Incident Response & SOC Analytics
+   ========================================================================== */
+
+/* --- 1. THEME COLOR VARIABLES OVERRIDE --- */
+
+/* Dark Mode (Default Cyber SOC Palette) */
+:root,
+[data-bs-theme='dark'],
+[data-mode='dark'],
+:root:not([data-bs-theme='light']):not([data-mode='light']) {
+  color-scheme: dark;
+
+  /* Framework & Surface Colors */
+  --main-bg: #070a13;
+  --mask-bg: rgba(4, 7, 14, 0.85);
+  --main-border-color: rgba(0, 229, 255, 0.12);
+
+  /* Typography Colors */
+  --text-color: #cbd5e1;
+  --text-muted-color: #8392a5;
+  --text-muted-highlight-color: #00e5ff;
+  --heading-color: #f1f5f9;
+  --label-color: #94a3b8;
+
+  /* Cyber Accents */
+  --link-color: #00e5ff;
+  --link-underline-color: rgba(0, 229, 255, 0.4);
+
+  /* Cards & Elevators (Glassmorphism) */
+  --card-bg: rgba(13, 19, 33, 0.72);
+  --card-hover-bg: rgba(18, 28, 48, 0.85);
+  --card-header-bg: rgba(16, 24, 42, 0.9);
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), 0 0 1px 1px rgba(0, 229, 255, 0.15);
+
+  /* Sidebar Terminal */
+  --site-title-color: #ffffff;
+  --site-subtitle-color: #7dd3fc;
+  --sidebar-bg: #060912;
+  --sidebar-border-color: rgba(0, 229, 255, 0.12);
+  --sidebar-muted-color: #8392a5;
+  --sidebar-active-color: #00e5ff;
+  --sidebar-hover-bg: rgba(0, 229, 255, 0.08);
+  --sidebar-btn-bg: rgba(0, 229, 255, 0.06);
+  --sidebar-btn-color: #94a3b8;
+  --avatar-border-color: #00e5ff;
+
+  /* Topbar & Search */
+  --topbar-bg: rgba(6, 9, 18, 0.8);
+  --topbar-text-color: var(--text-color);
+  --search-border-color: rgba(0, 229, 255, 0.25);
+  --search-icon-color: #00e5ff;
+  --input-focus-border-color: #00e5ff;
+
+  /* Buttons & Controls */
+  --button-bg: #0d1321;
+  --btn-border-color: rgba(0, 229, 255, 0.25);
+  --btn-backtotop-color: #00e5ff;
+  --btn-backtotop-border-color: rgba(0, 229, 255, 0.4);
+  --btn-paginator-hover-color: rgba(0, 229, 255, 0.15);
+
+  /* Threat / Alert Prompts */
+  --prompt-text-color: rgba(226, 232, 240, 0.9);
+  --prompt-tip-bg: rgba(0, 255, 157, 0.08);
+  --prompt-tip-icon-color: #00ff9d;
+  --prompt-info-bg: rgba(0, 229, 255, 0.08);
+  --prompt-info-icon-color: #00e5ff;
+  --prompt-warning-bg: rgba(255, 183, 0, 0.08);
+  --prompt-warning-icon-color: #ffb700;
+  --prompt-danger-bg: rgba(255, 0, 85, 0.08);
+  --prompt-danger-icon-color: #ff0055;
+
+  /* Tags & Categories */
+  --tag-border: rgba(0, 229, 255, 0.25);
+  --tag-shadow: rgba(0, 0, 0, 0.4);
+  --tag-hover: rgba(0, 229, 255, 0.2);
+  --search-tag-bg: rgba(0, 229, 255, 0.08);
+  --categories-border: rgba(0, 229, 255, 0.15);
+  --categories-hover-bg: rgba(0, 229, 255, 0.12);
+  --categories-icon-hover-color: #00e5ff;
+
+  /* Code Syntax Highlighting */
+  --language-border-color: rgba(0, 229, 255, 0.18);
+  --highlight-bg-color: #050811;
+  --highlighter-rouge-color: #bae6fd;
+  --inline-code-bg: rgba(0, 229, 255, 0.08);
+  --code-color: #38bdf8;
+  --code-header-text-color: #00e5ff;
+  --code-header-muted-color: rgba(0, 229, 255, 0.25);
+  --code-header-icon-color: #00e5ff;
+  --clipboard-checked-color: #00ff9d;
+
+  /* Tables / IOCs */
+  --tb-odd-bg: rgba(13, 19, 33, 0.65);
+  --tb-even-bg: rgba(8, 12, 22, 0.85);
+  --tb-border-color: rgba(0, 229, 255, 0.12);
+
+  /* Table of Contents */
+  --toc-highlight: #00e5ff;
+  --toc-popup-border-color: rgba(0, 229, 255, 0.3);
+}
+
+/* Light Mode (Crisp Clean Cyber-Slate Palette) */
+[data-bs-theme='light'],
+[data-mode='light'] {
+  --main-bg: #f8fafc;
+  --mask-bg: rgba(15, 23, 42, 0.6);
+  --main-border-color: #e2e8f0;
+  --text-color: #334155;
+  --heading-color: #0f172a;
+  --link-color: #0284c7;
+  --card-bg: #ffffff;
+  --card-hover-bg: #f1f5f9;
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 0 1px 1px rgba(0, 0, 0, 0.05);
+  --sidebar-bg: #0f172a;
+  --sidebar-active-color: #38bdf8;
+  --sidebar-hover-bg: rgba(56, 189, 248, 0.1);
+  --avatar-border-color: #38bdf8;
+}
+
+/* --- 2. GLOBAL ATMOSPHERE & BACKGROUND --- */
+
+body {
+  background-color: var(--main-bg);
+  background-image:
+    /* Ambient Cyber Glow: Top Right (Cyan) */
+    radial-gradient(ellipse 700px 500px at 90% 8%, rgba(0, 229, 255, 0.07), transparent 70%),
+    /* Ambient Cyber Glow: Bottom Left (Emerald/Matrix) */
+    radial-gradient(ellipse 600px 500px at 10% 85%, rgba(0, 255, 157, 0.05), transparent 70%),
+    /* Precision Cyber Grid */
+    linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+  background-attachment: fixed;
+  color: var(--text-color);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+#main-wrapper {
+  background: transparent !important;
+}
+
+/* --- 3. SIDEBAR TERMINAL STYLING --- */
+
+#sidebar {
+  border-right: 1px solid var(--sidebar-border-color) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(6, 9, 18, 0.88) !important;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
+
+  /* Profile Avatar Pulse */
+  #avatar {
+    position: relative;
+    display: inline-block;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+    img {
+      border: 2px solid var(--avatar-border-color) !important;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.2);
+      transition: all 0.35s ease;
+      animation: avatarRadarPulse 3.5s infinite;
+    }
+
+    &:hover {
+      transform: scale(1.05);
+
+      img {
+        box-shadow: 0 0 25px rgba(0, 229, 255, 0.8), 0 0 45px rgba(0, 255, 157, 0.4);
+      }
+    }
+  }
+
+  /* Title & Subtitle */
+  .site-title {
+    font-family: 'Space Grotesk', var(--font-family-heading), sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: linear-gradient(135deg, #ffffff 40%, #00e5ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: filter 0.3s ease;
+
+    &:hover {
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.7));
+    }
+  }
+
+  .site-subtitle {
+    font-family: 'JetBrains Mono', monospace, sans-serif;
+    font-size: 0.78rem;
+    color: var(--site-subtitle-color) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+
+    /* Live Monitoring Status Indicator */
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #00ff9d;
+      box-shadow: 0 0 8px #00ff9d;
+      animation: statusPulse 2s infinite ease-in-out;
+    }
+  }
+
+  /* Navigation Links */
+  .nav {
+    .nav-item {
+      margin: 4px 0;
+
+      .nav-link {
+        border-radius: 8px;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+
+        i {
+          transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        &:hover {
+          background: rgba(0, 229, 255, 0.08);
+          color: #38bdf8 !important;
+          transform: translateX(4px);
+
+          i {
+            color: #00e5ff;
+            transform: scale(1.15);
+          }
+        }
+      }
+
+      &.active .nav-link {
+        background: linear-gradient(90deg, rgba(0, 229, 255, 0.16) 0%, rgba(0, 229, 255, 0.03) 100%);
+        border-left: 3px solid #00e5ff;
+        color: #00e5ff !important;
+        box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.08);
+
+        i {
+          color: #00e5ff;
+        }
+      }
+    }
+  }
+
+  .sidebar-bottom {
+    border-top: 1px solid rgba(0, 229, 255, 0.1);
+    padding-top: 0.8rem;
+
+    a {
+      transition: all 0.25s ease;
+
+      &:hover {
+        color: #00e5ff !important;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+/* --- 4. POST CARDS & FEED (GLASSMORPHISM & HOVER GLOW) --- */
+
+#post-list {
+  .card-wrapper {
+    background: transparent !important;
+    border: none !important;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.post-preview {
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--main-border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
+
+  /* Top cyber scanline accent */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 229, 255, 0.45) !important;
+    box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.7),
+                0 0 22px rgba(0, 229, 255, 0.2),
+                inset 0 0 15px rgba(0, 229, 255, 0.04) !important;
+
+    &::after {
+      opacity: 1;
+    }
+
+    .card-title {
+      color: #00e5ff !important;
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+    }
+
+    .preview-img img {
+      transform: scale(1.03);
+    }
+  }
+
+  .card-title {
+    font-family: 'Space Grotesk', var(--font-family-heading), sans-serif;
+    font-weight: 600;
+    color: var(--heading-color);
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+  }
+
+  .preview-img {
+    overflow: hidden;
+    border-radius: 8px !important;
+
+    img {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  .post-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+
+    .pin {
+      color: #ffb700 !important;
+      background: rgba(255, 183, 0, 0.12);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 183, 0, 0.3);
+      box-shadow: 0 0 8px rgba(255, 183, 0, 0.2);
+    }
+
+    .categories {
+      color: #7dd3fc;
+    }
+  }
+}
+
+/* --- 5. TOPBAR & SEARCH MODAL --- */
+
+#topbar-wrapper {
+  background: var(--topbar-bg) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--main-border-color);
+}
+
+#search-wrapper {
+  border: 1px solid var(--search-border-color) !important;
+  background: rgba(13, 19, 33, 0.7) !important;
+  border-radius: 8px !important;
+  transition: all 0.25s ease;
+
+  &:focus-within {
+    border-color: #00e5ff !important;
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.25) !important;
+  }
+
+  #search-input {
+    color: #f1f5f9 !important;
+    font-family: 'JetBrains Mono', monospace;
+
+    &::placeholder {
+      color: #64748b;
+    }
+  }
+}
+
+/* --- 6. RIGHT PANEL, TAGS & TRENDING --- */
+
+#panel-wrapper {
+  border-left: 1px solid rgba(0, 229, 255, 0.08);
+  padding-left: 1.5rem !important;
+
+  .panel-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.85rem !important;
+    color: #00e5ff !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &::before {
+      content: '//';
+      color: #00ff9d;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: bold;
+    }
+  }
+
+  #access-lastmod a {
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #00e5ff !important;
+      padding-left: 4px;
+    }
+  }
+}
+
+.post-tag,
+.tag {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.8rem !important;
+  background: rgba(0, 229, 255, 0.06) !important;
+  border: 1px solid rgba(0, 229, 255, 0.2) !important;
+  color: #7dd3fc !important;
+  border-radius: 6px !important;
+  padding: 3px 10px !important;
+  transition: all 0.25s ease !important;
+
+  &:hover {
+    background: rgba(0, 229, 255, 0.2) !important;
+    border-color: #00e5ff !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.35) !important;
+    transform: translateY(-1px);
+  }
+}
+
+/* --- 7. POST CONTENT, HEADINGS, CODE & TABLES --- */
+
+main {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', var(--font-family-heading), sans-serif;
+  }
+
+  h2 {
+    border-left: 3px solid #00e5ff;
+    padding-left: 12px;
+    margin-top: 2.5rem;
+    letter-spacing: 0.02em;
+    color: #f8fafc;
+  }
+
+  h3 {
+    color: #38bdf8;
+    margin-top: 2rem;
+  }
+}
+
+/* Code Highlighting Blocks */
+.highlight {
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 229, 255, 0.18) !important;
+  background-color: var(--highlight-bg-color) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+  position: relative;
+
+  pre {
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+}
+
+.code-header {
+  background-color: rgba(9, 14, 26, 0.95) !important;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.15) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.8rem;
+}
+
+code:not(pre code) {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #38bdf8 !important;
+  background: rgba(0, 229, 255, 0.08) !important;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* IOCs Tables & Data Tables */
+.content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(0, 229, 255, 0.2) !important;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+
+  thead th {
+    background: rgba(0, 229, 255, 0.12) !important;
+    color: #00e5ff !important;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.25) !important;
+    padding: 10px 14px !important;
+  }
+
+  tbody {
+    tr {
+      transition: background-color 0.2s ease;
+
+      &:hover td {
+        background: rgba(0, 229, 255, 0.06) !important;
+      }
+    }
+
+    td {
+      padding: 9px 14px !important;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.08) !important;
+    }
+  }
+}
+
+/* Threat Advisories / Prompt Callouts */
+blockquote[class^='prompt-'] {
+  border-left-width: 4px !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Table of Contents Highlight */
+#toc-wrapper {
+  border-left: 1px solid rgba(0, 229, 255, 0.1);
+}
+
+#toc .is-active-link {
+  color: #00e5ff !important;
+  font-weight: 600;
+  border-left: 2px solid #00e5ff !important;
+  padding-left: 6px;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+}
+
+/* --- 8. SCROLLBAR & BACK-TO-TOP BUTTON --- */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060912;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.25);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: #00e5ff;
+    box-shadow: 0 0 10px #00e5ff;
+  }
+}
+
+#back-to-top {
+  background: rgba(13, 19, 33, 0.85) !important;
+  border: 1px solid #00e5ff !important;
+  color: #00e5ff !important;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3) !important;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+  &:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.6) !important;
+    background: #00e5ff !important;
+    color: #060912 !important;
+  }
+}
+
+/* --- 9. PAGINATION, ARCHIVES, NAVIGATION & FOOTER --- */
+
+/* Paginator */
+.pagination {
+  .page-item {
+    .page-link {
+      background: rgba(13, 19, 33, 0.7);
+      border-color: rgba(0, 229, 255, 0.2);
+      color: var(--text-color);
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 6px;
+      margin: 0 3px;
+      transition: all 0.25s ease;
+
+      &:hover {
+        background: rgba(0, 229, 255, 0.2);
+        border-color: #00e5ff;
+        color: #ffffff;
+        box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+      }
+    }
+
+    &.active .page-link {
+      background: #00e5ff !important;
+      border-color: #00e5ff !important;
+      color: #060912 !important;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+    }
+
+    &.disabled .page-link {
+      background: rgba(13, 19, 33, 0.4);
+      border-color: rgba(255, 255, 255, 0.05);
+      color: #475569;
+    }
+  }
+}
+
+/* Post Navigation (Prev/Next) */
+.post-navigation {
+  .btn {
+    background: rgba(13, 19, 33, 0.7) !important;
+    border: 1px solid rgba(0, 229, 255, 0.15) !important;
+    border-radius: 10px !important;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+    &:hover {
+      border-color: rgba(0, 229, 255, 0.5) !important;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.25) !important;
+      color: #00e5ff !important;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* Archives & Timeline */
+#archives {
+  li:nth-child(odd) {
+    background-image: linear-gradient(
+      to left,
+      rgba(13, 19, 33, 0.3),
+      rgba(0, 229, 255, 0.05),
+      rgba(0, 229, 255, 0.05),
+      rgba(13, 19, 33, 0.3)
+    ) !important;
+  }
+
+  .year {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #00e5ff;
+    font-weight: 700;
+  }
+}
+
+/* Categories & Group Items */
+.categories.card,
+.list-group-item {
+  background-color: var(--card-bg) !important;
+  border-color: var(--categories-border) !important;
+}
+
+.categories .card-header {
+  background-color: var(--card-header-bg) !important;
+  font-family: 'Space Grotesk', sans-serif;
+  color: #00e5ff;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid rgba(0, 229, 255, 0.1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: #64748b;
+
+  a {
+    color: #7dd3fc;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #00e5ff;
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+    }
+  }
+}
+
+/* --- 10. KEYFRAME ANIMATIONS --- */
+
+@keyframes avatarRadarPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.5), 0 0 12px rgba(0, 229, 255, 0.3);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 229, 255, 0), 0 0 20px rgba(0, 229, 255, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 229, 255, 0), 0 0 12px rgba(0, 229, 255, 0.3);
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 8px #00ff9d;
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.85);
+    box-shadow: 0 0 2px #00ff9d;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  #sidebar #avatar img,
+  #sidebar .site-subtitle::before {
+    animation: none !important;
+  }
+
+  .post-preview,
+  .post-preview:hover,
+  #back-to-top,
+  #sidebar .nav-link {
+    transition: none !important;
+    transform: none !important;
+  }
+}
